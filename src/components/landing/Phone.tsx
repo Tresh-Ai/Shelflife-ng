@@ -1,104 +1,97 @@
+import { ArrowLeft, ListOrdered, MapPin, Phone as PhoneIcon, User } from "lucide-react";
 import { MapArt } from "./MapArt";
 
-const stages = ["Request", "Match", "Dispatch", "Track"];
-const currentStage = 2;
+/* The hero phone is the real trip screen (routes/_authenticated/trips.$id):
+   map on top, sheet over it, status, six step bars, driver card, price
+   rows, contacts, then the buyer tab bar. Example trip data only. */
+const rows: [string, string, boolean?][] = [
+  ["Pickup", "Mile 12 Market"],
+  ["Drop-off", "Yaba Tech Market"],
+  ["Load", "Tomatoes, 6 crates"],
+  ["Vehicle", "Cargo bike"],
+  ["Produce", "₦48,000"],
+  ["Delivery", "₦4,250"],
+  ["Total (pay on delivery)", "₦52,250", true],
+];
 
-function CheckMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m4.5 12.5 5 5 10-11" />
-    </svg>
-  );
-}
+const tabs = [
+  { label: "Request", Icon: MapPin, active: false },
+  { label: "Trips", Icon: ListOrdered, active: true },
+  { label: "Account", Icon: User, active: false },
+];
 
 export function Phone() {
   return (
-    <div className="landing-phone landing-rise" style={{ animationDelay: "0.35s" }}>
-      <div className="landing-phone-screen">
-        <div className="flex items-center justify-between px-5 pt-4 text-[11px] font-semibold text-neutral-900">
-          <span>9:41</span>
-          <span className="h-5 w-20 rounded-full bg-neutral-900" aria-hidden="true" />
-          <span className="flex items-center gap-1.5">
-            <span className="landing-live-dot" />
-            Live
-          </span>
-        </div>
-
-        <div className="px-5 pt-3">
-          <div className="flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-medium text-neutral-500 shadow-[0_2px_14px_rgba(20,21,23,0.10)]">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            Tomatoes near you
-          </div>
-        </div>
-
-        <div className="relative mx-0 mt-3 h-[290px] overflow-hidden sm:h-[320px]">
-          <MapArt />
-        </div>
-
-        <div className="relative -mt-7 rounded-t-[26px] bg-white px-5 pb-6 pt-4 text-left shadow-[0_-8px_30px_rgba(20,21,23,0.08)]">
-          <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-neutral-200" aria-hidden="true" />
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[15px] font-bold leading-tight text-neutral-900">Nearest stock found</p>
-              <p className="mt-1 text-[13px] leading-snug text-neutral-500">
-                Tomatoes at a storage centre. Move this batch first.
-              </p>
-            </div>
-            <span className="shrink-0 rounded-full bg-[#f7e8df] px-2.5 py-1 text-[11px] font-bold text-[#a84f28]">
-              2 days left
+    <div>
+      <div className="landing-phone landing-rise" style={{ animationDelay: "0.35s" }}>
+        <div className="landing-phone-screen text-left" style={{ fontFamily: "Montserrat, system-ui, sans-serif", background: "#f6f1e3", color: "#2e3524" }}>
+          <div className="relative h-[262px] overflow-hidden">
+            <MapArt />
+            <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-full bg-[#fdfbf5] shadow" aria-hidden="true">
+              <ArrowLeft className="size-5" />
             </span>
           </div>
 
-          <div className="mt-4 space-y-2.5 border-t border-neutral-100 pt-4">
-            <p className="flex items-start gap-2.5 text-[13px] leading-snug">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#566b30] text-white">
-                <CheckMark />
-              </span>
-              <span>
-                <span className="font-bold text-neutral-900">Rider matched.</span>{" "}
-                <span className="font-medium text-neutral-500">Checked rider, on the way to pick up.</span>
-              </span>
-            </p>
-            <p className="flex items-start gap-2.5 text-[13px] font-medium leading-snug text-neutral-500">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full border-2 border-neutral-300" />
-              </span>
-              Pickup handoff will be recorded at the storage centre
-            </p>
-          </div>
+          <section className="relative -mt-5 rounded-t-3xl bg-[#fdfbf5] px-5 pb-5 pt-3 shadow-[0_-8px_30px_-12px_rgba(0,0,0,0.25)]">
+            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#ddd6c2]" aria-hidden="true" />
+            <h2 className="text-2xl font-extrabold tracking-tight">In transit</h2>
+            <p className="mt-1 text-sm text-[#6a705c]">11 km trip</p>
 
-          <ol className="mt-5 grid grid-cols-4 gap-1" aria-label="Order stages, dispatch in progress">
-            {stages.map((stage, index) => (
-              <li key={stage} aria-current={index === currentStage ? "step" : undefined}>
-                <span
-                  className={`block h-1.5 rounded-full ${
-                    index < currentStage
-                      ? "bg-[#566b30]/45"
-                      : index === currentStage
-                        ? "bg-[#566b30]"
-                        : "bg-neutral-200"
-                  }`}
-                  aria-hidden="true"
-                />
-                <span
-                  className={`mt-2 block text-[11px] ${
-                    index === currentStage
-                      ? "font-bold text-[#566b30]"
-                      : index < currentStage
-                        ? "font-semibold text-neutral-900"
-                        : "font-semibold text-neutral-500"
-                  }`}
-                >
-                  {stage}
+            <ol className="mt-5 grid grid-cols-6 gap-1.5" aria-label="Trip progress, in transit">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <li key={i} className={"h-1.5 rounded-full " + (i <= 2 ? "bg-[#2e3524]" : "bg-[#e7e1cf]")} />
+              ))}
+            </ol>
+
+            <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#efead9] p-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#556b2f] font-bold text-white">E</span>
+              <div>
+                <p className="font-bold leading-tight">Emeka O.</p>
+                <p className="text-xs text-[#6a705c]">Cargo bike</p>
+              </div>
+            </div>
+
+            <dl className="mt-5 space-y-3 text-[15px]">
+              {rows.map(([k, v, bold]) => (
+                <div key={k} className="flex justify-between gap-4">
+                  <dt className="text-[#6a705c]">{k}</dt>
+                  <dd className={"text-right " + (bold ? "font-extrabold" : "font-semibold")}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-5 text-sm font-bold">Contacts</p>
+            <ul className="mt-2 divide-y divide-[#e7e1cf] rounded-xl border border-[#e0d9c4] bg-[#fdfbf5]">
+              <li className="flex items-center gap-3 p-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#556b2f]/10 font-bold text-[#556b2f]">E</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-bold">Emeka O.</span>
+                  <span className="block truncate text-xs text-[#6a705c]">Driver</span>
+                </span>
+                <span className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#556b2f] px-3 text-sm font-bold text-white">
+                  <PhoneIcon className="size-4" />Call
                 </span>
               </li>
-            ))}
-          </ol>
+            </ul>
+          </section>
+
+          <nav className="border-t border-[#e0d9c4]/60 bg-[#fdfbf5]/90 pb-2" aria-label="App tabs">
+            <ul className="grid grid-cols-3 px-2">
+              {tabs.map(({ label, Icon, active }) => (
+                <li key={label} className={"flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold " + (active ? "text-[#2e3524]" : "text-[#6a705c]")}>
+                  <span className={"grid h-7 w-12 place-items-center rounded-full " + (active ? "bg-[#556b2f]/15 text-[#556b2f]" : "")}>
+                    <Icon className="size-5" />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
+      <p className="mt-4 text-center text-[12px] font-medium text-neutral-400">
+        Example trip screen from the app.
+      </p>
     </div>
   );
 }
