@@ -4,8 +4,8 @@
   "start_url": "/dispatch",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F3E9D2",
-  "theme_color": "#556B2F",
+  "background_color": "#ffffff",
+  "theme_color": "#566b30",
   "icons": [
     {
       "src": "/favicon.svg",
