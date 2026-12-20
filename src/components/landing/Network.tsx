@@ -35,15 +35,12 @@ export function Network() {
         <figure className="mt-20 sm:mt-24">
           <img
             src={hub}
-            alt="Fresh tomatoes, onions and green peppers moving through a produce distribution hub"
+            alt="Inside a distribution hub, where stock waits for its next move"
             width={1808}
             height={1104}
             loading="lazy"
             className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
           />
-          <figcaption className="mt-3 text-[13px] text-neutral-500">
-            Inside a distribution hub, where stock waits for its next move.
-          </figcaption>
         </figure>
       </div>
     </section>

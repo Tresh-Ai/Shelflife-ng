@@ -109,9 +109,6 @@ export function Phone() {
           </nav>
         </div>
       </div>
-      <p className="mt-4 text-center text-[12px] text-neutral-400">
-        Example trip screen from the app.
-      </p>
     </div>
   );
 }

@@ -1,14 +1,7 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Phone } from "./Phone";
 
-const sides = [
-  { label: "Storage centres", line: "Your stock moves before it spoils, oldest batch first." },
-  { label: "Distributors", line: "See live stock and send it where it is needed." },
-  { label: "Vendors", line: "Request produce and track it to your stall." },
-  { label: "Riders", line: "Get matched to pickups near you, handoffs recorded." },
-  { label: "Buyers", line: "Fresh produce from the nearest stock, tracked to your door." },
-];
+const sides = ["Storage centres", "Distributors", "Vendors", "Riders", "Buyers"];
 
 const steps = [
   { name: "Request", line: "Ask for the produce you need." },
@@ -18,7 +11,6 @@ const steps = [
 ];
 
 export function Hero() {
-  const [side, setSide] = useState(4);
   return (
     <section className="relative mx-auto w-full max-w-6xl px-5 pb-20 pt-12 text-center sm:px-8 sm:pt-20">
       <h1
@@ -54,32 +46,20 @@ export function Hero() {
         </a>
       </div>
 
-      <div className="landing-rise mt-12" style={{ animationDelay: "0.3s" }}>
-        <div
-          className="flex flex-wrap items-center justify-center gap-2"
-          role="tablist"
-          aria-label="Who ShelfLife connects"
-        >
-          {sides.map((item, index) => (
-            <button
-              key={item.label}
-              type="button"
-              role="tab"
-              aria-selected={side === index}
-              onClick={() => setSide(index)}
-              className={
-                "rounded-full px-4 py-2 text-[14px] font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#566b30] " +
-                (side === index
-                  ? "bg-[#566b30] text-white"
-                  : "text-neutral-500 ring-1 ring-neutral-200 hover:text-neutral-900 hover:ring-neutral-400")
-              }
-            >
-              {item.label}
-            </button>
+      <div
+        className="landing-rise mx-auto mt-14 max-w-3xl border-y border-neutral-200 py-5"
+        style={{ animationDelay: "0.3s" }}
+      >
+        <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1.5 text-[16px] tracking-[-0.01em] text-neutral-900 sm:text-[18px]">
+          {sides.map((name, index) => (
+            <span key={name} className="flex items-baseline gap-3">
+              {index > 0 && <span className="text-[#ca6b3c]" aria-hidden="true">·</span>}
+              {name}
+            </span>
           ))}
-        </div>
-        <p className="mx-auto mt-4 max-w-md text-[15px] text-neutral-500" aria-live="polite">
-          {sides[side]?.line}
+        </p>
+        <p className="mt-2 text-[14px] text-neutral-500">
+          One network, from storage to door.
         </p>
       </div>
 
