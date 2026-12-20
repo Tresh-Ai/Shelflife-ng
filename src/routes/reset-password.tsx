@@ -33,25 +33,25 @@ function ResetPassword() {
     navigate({ to: "/dispatch" });
   }
 
-  const input = "h-14 w-full rounded-xl bg-muted px-4 text-base outline-none focus:ring-2 focus:ring-ring";
+  const input = "h-12 w-full rounded-none border-0 border-b border-border bg-transparent px-0 outline-none focus:border-primary text-base";
 
   if (!ready) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6">
-        <h1 className="text-3xl font-extrabold tracking-tight">Use the link in your email</h1>
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center bg-white px-6">
+        <h1 className="text-3xl font-medium tracking-tight">Use the link in your email</h1>
         <p className="mt-3 text-muted-foreground">This page only opens from the password reset link we sent you.</p>
-        <Link to="/auth" className="mt-8 font-bold underline">Back to sign in</Link>
+        <Link to="/auth" className="mt-8 font-medium underline underline-offset-4">Back to sign in</Link>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight">Choose a new password</h1>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center bg-white px-6">
+      <h1 className="text-3xl font-medium tracking-tight">Choose a new password</h1>
       <p className="mt-3 text-muted-foreground">At least 6 characters.</p>
-      <form onSubmit={save} className="mt-8 space-y-3">
+      <form onSubmit={save} className="mt-8 space-y-5">
         <input className={input} type="password" placeholder="New password" minLength={6} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} required />
-        <button disabled={busy} className="h-14 w-full rounded-xl bg-primary text-base font-bold text-primary-foreground disabled:opacity-60">
+        <button disabled={busy} className="h-[52px] w-full rounded-full bg-primary text-base font-medium text-primary-foreground disabled:opacity-60">
           {busy ? "Saving…" : "Save new password"}
         </button>
       </form>

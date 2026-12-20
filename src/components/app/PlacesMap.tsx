@@ -17,7 +17,8 @@ export function PlacesMap({ places, selected, me, onSelect, className }: Props) 
       if (off || !el.current || map.current) return;
       L.current = mod;
       map.current = mod.map(el.current, { zoomControl: false }).setView([6.5244, 3.3792], 10);
-      mod.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map.current);
+      map.current.attributionControl.setPrefix(false);
+      mod.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 20, attribution: "© OpenStreetMap contributors © CARTO" }).addTo(map.current);
       layer.current = mod.layerGroup().addTo(map.current);
       draw(true);
     });
@@ -31,11 +32,11 @@ export function PlacesMap({ places, selected, me, onSelect, className }: Props) 
     layer.current.clearLayers();
     for (const p of places) {
       const on = p.id === selected;
-      const html = `<div style="width:${on ? 22 : 16}px;height:${on ? 22 : 16}px;border-radius:999px;background:${on ? "#c2410c" : "#14532d"};border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></div>`;
-      mod.marker([p.lat, p.lng], { title: p.name, icon: mod.divIcon({ html, className: "", iconSize: [22, 22], iconAnchor: [11, 11] }) })
+      const html = `<div class="sl-pin ${on ? "sl-pin--hub-selected" : "sl-pin--hub"}"></div>`;
+      mod.marker([p.lat, p.lng], { title: p.name, icon: mod.divIcon({ html, className: "", iconSize: [28, 28], iconAnchor: [14, 14] }) })
         .on("click", () => sel.current?.(p.id)).bindTooltip(p.name).addTo(layer.current);
     }
-    if (me) mod.circleMarker([me.lat, me.lng], { radius: 8, color: "#fff", weight: 3, fillColor: "#2563eb", fillOpacity: 1 }).addTo(layer.current);
+    if (me) mod.marker([me.lat, me.lng], { icon: mod.divIcon({ html: `<div class="sl-pin sl-pin--me"></div>`, className: "", iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(layer.current);
     const s = places.find((p) => p.id === selected);
     if (s) map.current.setView([s.lat, s.lng], 13);
     else if (fit && places.length) map.current.fitBounds(places.map((p) => [p.lat, p.lng] as [number, number]), { padding: [40, 40] });

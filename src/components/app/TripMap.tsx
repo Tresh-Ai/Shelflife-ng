@@ -6,8 +6,8 @@ type Props = { pickup?: Pt | null; dropoff?: Pt | null; hauler?: Pt | null; clas
 
 const LAGOS: [number, number] = [6.5244, 3.3792];
 
-function dot(color: string, label: string) {
-  return `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:${color};color:#fff;font:700 11px Manrope,sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)">${label}</div>`;
+function pin(kind: string, label: string) {
+  return `<div class="sl-pin sl-pin--${kind}">${label}</div>`;
 }
 
 export function TripMap({ pickup, dropoff, hauler, className }: Props) {
@@ -22,9 +22,11 @@ export function TripMap({ pickup, dropoff, hauler, className }: Props) {
       if (cancelled || !el.current || map.current) return;
       L.current = mod;
       map.current = mod.map(el.current, { zoomControl: false, attributionControl: true }).setView(LAGOS, 11);
-      mod.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "© OpenStreetMap contributors",
+      map.current.attributionControl.setPrefix(false);
+      mod.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxZoom: 20,
+        attribution: "© OpenStreetMap contributors © CARTO",
       }).addTo(map.current);
       layer.current = mod.layerGroup().addTo(map.current);
       draw();
@@ -46,12 +48,14 @@ export function TripMap({ pickup, dropoff, hauler, className }: Props) {
       mod.marker([p.lat, p.lng], { icon: mod.divIcon({ html, className: "", iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(layer.current!);
       pts.push([p.lat, p.lng]);
     };
-    if (pickup) add(pickup, dot("#111", "A"));
-    if (dropoff) add(dropoff, dot("#15803d", "B"));
     if (pickup && dropoff) {
-      mod.polyline([[pickup.lat, pickup.lng], [dropoff.lat, dropoff.lng]], { color: "#111", weight: 4, dashArray: "1 8", lineCap: "round" }).addTo(layer.current);
+      const route: [number, number][] = [[pickup.lat, pickup.lng], [dropoff.lat, dropoff.lng]];
+      mod.polyline(route, { color: "#ffffff", weight: 6, opacity: 0.8, lineCap: "round", lineJoin: "round" }).addTo(layer.current);
+      mod.polyline(route, { color: "#566b30", weight: 3, dashArray: "2 7", lineCap: "round", lineJoin: "round" }).addTo(layer.current);
     }
-    if (hauler) add(hauler, dot("#ea580c", "H"));
+    if (pickup) add(pickup, pin("pickup", "A"));
+    if (dropoff) add(dropoff, pin("dropoff", "B"));
+    if (hauler) add(hauler, pin("hauler", "H"));
     if (pts.length === 1) map.current.setView(pts[0]!, 13);
     else if (pts.length > 1) map.current.fitBounds(pts, { padding: [60, 60] });
   }

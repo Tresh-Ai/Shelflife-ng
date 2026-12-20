@@ -37,32 +37,32 @@ function Shop() {
   const mName = (id: string) => markets?.find((m) => m.id === id)?.name ?? id;
 
   return (
-    <main className="px-4 pt-6">
-      <Link to="/dispatch" className="inline-flex items-center gap-1 text-sm font-bold text-muted-foreground"><ArrowLeft className="size-4" />Back to request</Link>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight">Pick produce</h1>
-      <p className="text-sm text-muted-foreground">Add what you need from one market. We deliver it in one trip.</p>
+    <main className="px-5 pt-6">
+      <Link to="/dispatch" className="inline-flex items-center gap-1 text-sm font-medium"><ArrowLeft className="size-4" />Back to request</Link>
+      <h1 className="mt-3 text-3xl font-medium tracking-tight">Pick produce</h1>
+      <p className="mt-1 text-sm text-muted-foreground">Add what you need from one market. We deliver it in one trip.</p>
       <div className="mt-4 flex gap-2">
-        <label className="flex h-11 flex-1 items-center gap-2 rounded-xl bg-muted px-3">
+        <label className="flex h-11 flex-1 items-center gap-2 border-b border-border px-0 focus-within:border-primary">
           <Search className="size-4 text-muted-foreground" />
           <input className="w-full bg-transparent text-[15px] outline-none" placeholder="Search yam, garri, pepper…" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
-        <select aria-label="Market" className="h-11 max-w-[42%] rounded-xl bg-muted px-2 text-sm font-semibold" value={market} onChange={(e) => setMarket(e.target.value)}>
+        <select aria-label="Market" className="h-11 max-w-[42%] rounded-none border-0 border-b border-border bg-transparent px-1 text-sm font-medium outline-none focus:border-primary" value={market} onChange={(e) => setMarket(e.target.value)}>
           <option value="all">All markets</option>
           {markets?.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
         </select>
       </div>
-      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div className="-mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1">
         {["All", ...CATEGORIES.map((c) => c.id)].map((c) => (
           <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-            className={"h-9 shrink-0 rounded-full px-4 text-sm font-semibold " + (cat === c ? "bg-primary text-primary-foreground" : "bg-muted")}>{c}</button>
+            className={"h-9 shrink-0 rounded-full px-4 text-sm font-medium " + (cat === c ? "bg-primary text-primary-foreground" : "border border-border bg-transparent")}>{c}</button>
         ))}
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-3 pb-24">
+      <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 pb-24">
         {list.map((p) => <Item key={p.id} p={p} market={mName(p.market_id)} />)}
-        {list.length === 0 && <li className="col-span-2 py-16 text-center text-muted-foreground">Nothing matches yet.</li>}
+        {list.length === 0 && <li className="col-span-2 py-14 text-muted-foreground">Nothing matches yet.</li>}
       </ul>
       {count > 0 && (
-        <Link to="/dispatch" className="fixed inset-x-4 bottom-20 z-[1001] mx-auto flex h-14 max-w-md items-center justify-between rounded-2xl bg-primary px-5 font-bold text-primary-foreground shadow-lg">
+        <Link to="/dispatch" className="fixed inset-x-4 bottom-20 z-[1001] mx-auto flex h-14 max-w-md items-center justify-between rounded-full bg-primary px-5 font-medium text-primary-foreground shadow-sm">
           <span className="flex items-center gap-2"><ShoppingBasket className="size-5" />{count} in basket · Continue</span>
           <span>{naira(cartTotal(cart.lines))}</span>
         </Link>
@@ -79,24 +79,24 @@ function Item({ p, market }: { p: Product; market: string }) {
   void _s;
   const set = (n: number) => { if (n > 0 && cart.lines.some((l) => l.market_id !== p.market_id)) { toast.error("One market per delivery. Finish this basket first."); return; } cart.set({ ...line, product_id: p.id }, n, p.quantity) };
   return (
-    <li className="overflow-hidden rounded-2xl border bg-card">
-      <img src={img} alt={p.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-      <div className="p-3">
-        <p className="line-clamp-2 text-sm font-bold leading-tight">{p.name}</p>
+    <li className="bg-transparent">
+      <img src={img} alt={p.name} className="aspect-[4/3] w-full rounded-sm object-cover" loading="lazy" />
+      <div className="pt-2.5">
+        <p className="line-clamp-2 text-sm font-medium leading-tight">{p.name}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">{market} · {p.quantity} left</p>
-        <p className="mt-1.5 font-extrabold">{naira(p.price_ngn)}<span className="text-xs font-medium text-muted-foreground"> /{p.unit}</span></p>
+        <p className="mt-1.5 font-medium">{naira(p.price_ngn)}<span className="text-xs font-medium text-muted-foreground"> /{p.unit}</span></p>
         {qty === 0 ? (
-          <button onClick={() => set(1)} className="mt-2 h-9 w-full rounded-lg bg-primary text-sm font-bold text-primary-foreground">Add</button>
+          <button onClick={() => set(1)} className="mt-2.5 h-9 w-full rounded-full bg-primary text-sm font-medium text-primary-foreground">Add</button>
         ) : (
           <div className="mt-2">
-            <div className="flex h-9 items-center justify-between rounded-lg bg-muted">
+            <div className="flex h-9 items-center justify-between rounded-full border border-border">
               <button aria-label="Less" onClick={() => set(qty - 1)} className="grid size-9 place-items-center"><Minus className="size-4" /></button>
-              <input aria-label="Quantity" inputMode="numeric" className="w-12 bg-transparent text-center font-bold outline-none" value={qty}
+              <input aria-label="Quantity" inputMode="numeric" className="w-12 bg-transparent text-center font-medium outline-none" value={qty}
                 onChange={(e) => set(Number(e.target.value.replace(/\D/g, "")) || 0)} />
               <button aria-label="More" onClick={() => set(qty + 1)} className="grid size-9 place-items-center"><Plus className="size-4" /></button>
             </div>
             <div className="mt-1.5 flex gap-1.5">
-              {[5, 10].map((n) => <button key={n} onClick={() => set(qty + n)} className="h-7 flex-1 rounded-md border text-xs font-bold">+{n}</button>)}
+              {[5, 10].map((n) => <button key={n} onClick={() => set(qty + n)} className="h-7 flex-1 rounded-full border border-border text-xs font-medium">+{n}</button>)}
             </div>
           </div>
         )}

@@ -64,7 +64,7 @@ function Account() {
     navigate({ to: "/auth", replace: true });
   }
 
-  const input = "h-12 w-full rounded-xl bg-muted px-4 text-[15px] outline-none focus:ring-2 focus:ring-ring";
+  const input = "h-12 w-full rounded-none border-0 border-b border-border bg-transparent px-0 outline-none focus:border-primary text-[15px]";
   const links = p.mode === "driver"
     ? [{ to: "/jobs", label: "Open delivery jobs", icon: Truck }, { to: "/trips", label: "My trips and earnings", icon: ListOrdered }]
     : p.mode === "seller"
@@ -74,40 +74,40 @@ function Account() {
   return (
     <main className="px-5 pt-8 pb-8">
       <div className="flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-full bg-primary text-xl font-extrabold text-primary-foreground">{(name || email || "?").slice(0, 1).toUpperCase()}</span>
+        <span className="grid size-14 place-items-center rounded-full bg-primary text-xl font-medium text-primary-foreground">{(name || email || "?").slice(0, 1).toUpperCase()}</span>
         <div className="min-w-0">
-          <h1 className="truncate text-2xl font-extrabold tracking-tight">{name || "Your account"}</h1>
+          <h1 className="truncate text-2xl font-medium tracking-tight">{name || "Your account"}</h1>
           <p className="truncate text-sm text-muted-foreground">{email}</p>
-          <span className="mt-1 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+          <span className="mt-1 inline-block text-xs font-medium text-primary">
             {p.mode === "driver" ? "Driver" : p.mode === "seller" ? `Seller${sellerType ? " · " + sellerType.title : ""}` : "Buyer"}
           </span>
         </div>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{role?.note}</p>
 
-      <ul className="mt-6 divide-y rounded-2xl border bg-card">
+      <ul className="mt-6 divide-y border-y">
         {links.map(({ to, label, icon: Icon }) => (
-          <li key={to}><Link to={to} className="flex items-center gap-3 p-4 font-semibold"><Icon className="size-5" /><span className="flex-1">{label}</span><ChevronRight className="size-4 text-muted-foreground" /></Link></li>
+          <li key={to}><Link to={to} className="flex items-center gap-3 py-4 font-medium"><Icon className="size-5 text-primary" /><span className="flex-1">{label}</span><ChevronRight className="size-4 text-muted-foreground" /></Link></li>
         ))}
       </ul>
 
       {p.isAdmin && (
-        <ul className="mt-3 divide-y rounded-2xl border bg-card">
-          <li><Link to="/admin" className="flex items-center gap-3 p-4 font-semibold"><ShieldCheck className="size-5" /><span className="flex-1">Admin console</span><ChevronRight className="size-4 text-muted-foreground" /></Link></li>
+        <ul className="divide-y border-b">
+          <li><Link to="/admin" className="flex items-center gap-3 py-4 font-medium"><ShieldCheck className="size-5 text-[#a84f28]" /><span className="flex-1">Admin console</span><ChevronRight className="size-4 text-muted-foreground" /></Link></li>
         </ul>
       )}
 
-      <h2 className="mt-8 text-lg font-extrabold">Your details</h2>
-      <label className="mt-3 block text-sm font-semibold">Name<input className={input + " mt-1.5"} value={name} onChange={(e) => setName(e.target.value)} /></label>
-      <label className="mt-4 block text-sm font-semibold">Phone<input className={input + " mt-1.5"} type="tel" placeholder="080..." value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
+      <h2 className="mt-10 text-lg font-medium">Your details</h2>
+      <label className="mt-3 block text-sm font-medium">Name<input className={input + ""} value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <label className="mt-4 block text-sm font-medium">Phone<input className={input + ""} type="tel" placeholder="080..." value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
       {p.mode === "driver" && (
-        <label className="mt-4 block text-sm font-semibold">Your vehicle and plate
-          <input className={input + " mt-1.5"} placeholder="e.g. White Toyota Hiace, LND 123 AB" value={vehicle} onChange={(e) => setVehicle(e.target.value)} />
+        <label className="mt-4 block text-sm font-medium">Your vehicle and plate
+          <input className={input + ""} placeholder="e.g. White Toyota Hiace, LND 123 AB" value={vehicle} onChange={(e) => setVehicle(e.target.value)} />
         </label>
       )}
       {p.mode === "seller" && (
-        <div className="mt-4 text-sm font-semibold">Your market or store location
-          <button type="button" onClick={() => setPicking(true)} className={input + " mt-1.5 flex items-center gap-2 text-left font-normal"}>
+        <div className="mt-4 text-sm font-medium">Your market or store location
+          <button type="button" onClick={() => setPicking(true)} className={input + " flex items-center gap-2 text-left font-normal"}>
             <MapPin className="size-4 shrink-0 text-primary" />
             <span className="truncate">{store ? [store.name, store.area].filter(Boolean).join(" · ") : markets?.find((m) => m.id === market)?.name ?? "Type an address, use my location or pick a market"}</span>
           </button>
@@ -126,22 +126,22 @@ function Account() {
           }}
         />
       )}
-      <button onClick={save} className="mt-5 h-12 w-full rounded-xl bg-primary font-bold text-primary-foreground">Save</button>
+      <button onClick={save} className="mt-5 h-12 w-full rounded-full bg-primary font-medium text-primary-foreground">Save</button>
 
-      <h2 className="mt-8 text-lg font-extrabold">Password</h2>
-      <label className="mt-3 block text-sm font-semibold">Current password
-        <input className={input + " mt-1.5"} type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} />
+      <h2 className="mt-10 text-lg font-medium">Password</h2>
+      <label className="mt-3 block text-sm font-medium">Current password
+        <input className={input + ""} type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} />
       </label>
-      <label className="mt-4 block text-sm font-semibold">New password
-        <input className={input + " mt-1.5"} type="password" minLength={6} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
+      <label className="mt-4 block text-sm font-medium">New password
+        <input className={input + ""} type="password" minLength={6} autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} />
       </label>
-      <label className="mt-4 block text-sm font-semibold">Repeat new password
-        <input className={input + " mt-1.5"} type="password" minLength={6} autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
+      <label className="mt-4 block text-sm font-medium">Repeat new password
+        <input className={input + ""} type="password" minLength={6} autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} />
       </label>
-      <button onClick={changePassword} className="mt-5 h-12 w-full rounded-xl bg-muted font-bold">Update password</button>
-      <button onClick={emailReset} className="mt-3 h-12 w-full rounded-xl border font-bold">Email me a reset link</button>
+      <button onClick={changePassword} className="mt-5 h-12 w-full rounded-full border border-border bg-transparent font-medium">Update password</button>
+      <button onClick={emailReset} className="mt-3 h-12 w-full rounded-full border border-border bg-transparent font-medium">Email me a reset link</button>
 
-      <button onClick={signOut} className="mt-3 h-12 w-full rounded-xl bg-muted font-bold">Sign out</button>
+      <button onClick={signOut} className="mt-8 h-12 w-full border-t border-border font-medium text-[#a84f28]">Sign out</button>
     </main>
   );
 }

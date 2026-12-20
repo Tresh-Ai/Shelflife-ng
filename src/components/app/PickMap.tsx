@@ -4,11 +4,10 @@ import type { Map as LMap } from "leaflet";
 type Pt = { lat: number; lng: number };
 const LAGOS: [number, number] = [6.5244, 3.3792];
 
-function pin(color: string) {
-  return `<div style="width:22px;height:22px;border-radius:999px;background:${color};border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.4)"></div>`;
+function pin() {
+  return `<div class="sl-pin sl-pin--pick"></div>`;
 }
 
-/** Map you tap to choose an exact spot. Leaflet loads inside an effect so SSR never imports it. */
 export function PickMap({ point, onPick, className }: { point: Pt | null; onPick: (p: Pt) => void; className?: string }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<LMap | null>(null);
@@ -23,7 +22,8 @@ export function PickMap({ point, onPick, className }: { point: Pt | null; onPick
       if (cancelled || !el.current || map.current) return;
       L.current = mod;
       map.current = mod.map(el.current, { zoomControl: true }).setView(point ? [point.lat, point.lng] : LAGOS, point ? 15 : 11);
-      mod.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map.current);
+      map.current.attributionControl.setPrefix(false);
+      mod.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 20, attribution: "© OpenStreetMap contributors © CARTO" }).addTo(map.current);
       map.current.on("click", (e: { latlng: { lat: number; lng: number } }) => cb.current({ lat: e.latlng.lat, lng: e.latlng.lng }));
       if (point) draw();
     });
@@ -42,7 +42,7 @@ export function PickMap({ point, onPick, className }: { point: Pt | null; onPick
     mark.current?.remove();
     if (!point) return;
     mark.current = mod
-      .marker([point.lat, point.lng], { icon: mod.divIcon({ html: pin("#c2410c"), className: "", iconSize: [22, 22], iconAnchor: [11, 11] }) })
+      .marker([point.lat, point.lng], { icon: mod.divIcon({ html: pin(), className: "", iconSize: [28, 28], iconAnchor: [14, 14] }) })
       .addTo(map.current);
   }
   useEffect(draw, [point?.lat, point?.lng]); // eslint-disable-line react-hooks/exhaustive-deps

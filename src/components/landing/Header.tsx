@@ -10,11 +10,14 @@ const links = [
 
 export function Header() {
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
       <a href="#top" aria-label="ShelfLife home" className="shrink-0">
         <Logo className="h-9 w-auto sm:h-10" />
       </a>
-      <nav className="hidden items-center gap-8 text-[15px] font-medium text-neutral-600 md:flex" aria-label="Main">
+      <nav
+        className="hidden items-center gap-8 text-[15px] text-neutral-500 md:flex"
+        aria-label="Main"
+      >
         {links.map((link) => (
           <a key={link.href} className="transition hover:text-neutral-900" href={link.href}>
             {link.label}
@@ -23,7 +26,7 @@ export function Header() {
       </nav>
       <Link
         to="/auth"
-        className="rounded-full bg-[#566b30] px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-[#4a5c29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#566b30]"
+        className="rounded-full bg-[#566b30] px-5 py-2.5 text-[14px] font-medium text-white transition hover:bg-[#4a5c29] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#566b30]"
       >
         Create account
       </Link>

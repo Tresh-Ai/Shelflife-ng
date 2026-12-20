@@ -73,25 +73,25 @@ function Dispatch() {
 
   if (step === "pay" && pickup && dropoff) {
     return (
-      <main className="px-5 pt-6 pb-8">
-        <button onClick={() => setStep("plan")} className="inline-flex items-center gap-1 text-sm font-bold text-muted-foreground"><ArrowLeft className="size-4" />Back</button>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight">Confirm and pay</h1>
-        <div className="mt-5 rounded-2xl border bg-card p-4 text-[15px]">
-          <p className="font-bold">{pickup.name} → {dropoff.name}</p>
+      <main className="px-5 pt-8 pb-8">
+        <button onClick={() => setStep("plan")} className="inline-flex items-center gap-1 text-sm font-medium"><ArrowLeft className="size-4" />Back</button>
+        <h1 className="mt-3 text-3xl font-medium tracking-tight">Confirm and pay</h1>
+        <div className="mt-5 border-y py-4 text-[15px]">
+          <p className="font-medium">{pickup.name} → {dropoff.name}</p>
           <p className="text-sm text-muted-foreground">{chosen.v.name} · {km} km · about {chosen.minutes} min</p>
           {hasBasket && <p className="mt-3 text-sm">{cart.lines.map((l) => `${l.qty} ${l.unit} ${l.name}`).join(", ")}</p>}
           <dl className="mt-4 space-y-1.5 border-t pt-3">
-            {hasBasket && <div className="flex justify-between"><dt>Produce</dt><dd className="font-semibold">{naira(goods)}</dd></div>}
-            <div className="flex justify-between"><dt>Delivery</dt><dd className="font-semibold">{naira(chosen.price)}</dd></div>
-            <div className="flex justify-between pt-1 text-lg font-extrabold"><dt>Total</dt><dd>{naira(goods + chosen.price)}</dd></div>
+            {hasBasket && <div className="flex justify-between"><dt>Produce</dt><dd className="font-medium">{naira(goods)}</dd></div>}
+            <div className="flex justify-between"><dt>Delivery</dt><dd className="font-medium">{naira(chosen.price)}</dd></div>
+            <div className="flex justify-between pt-1 text-lg font-medium"><dt>Total</dt><dd>{naira(goods + chosen.price)}</dd></div>
           </dl>
         </div>
-        <p className="mt-6 text-sm font-bold">Payment</p>
-        <div className="mt-2 flex items-center gap-3 rounded-xl border-2 border-foreground p-3">
-          <Wallet className="size-5" /><span className="flex-1"><span className="block font-bold">Pay on delivery</span><span className="text-xs text-muted-foreground">Cash or transfer to the rider when it arrives</span></span>
+        <p className="mt-6 text-sm font-medium">Payment</p>
+        <div className="mt-2 flex items-center gap-3 border-y py-3.5">
+          <Wallet className="size-5 shrink-0 text-primary" /><span className="flex-1"><span className="block font-medium">Pay on delivery</span><span className="text-xs text-muted-foreground">Cash or transfer to the rider when it arrives</span></span>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">Card and in-app payment are coming soon.</p>
-        <button onClick={confirm} disabled={busy} className="mt-6 h-14 w-full rounded-xl bg-primary text-base font-bold text-primary-foreground disabled:opacity-50">
+        <button onClick={confirm} disabled={busy} className="mt-6 h-[52px] w-full rounded-full bg-primary text-base font-medium text-primary-foreground disabled:opacity-50">
           {busy ? "Finding a rider…" : `Request ${chosen.v.name} · ${naira(goods + chosen.price)}`}
         </button>
       </main>
@@ -101,56 +101,56 @@ function Dispatch() {
   return (
     <div>
       <TripMap pickup={pickup} dropoff={dropoff} className="h-[36dvh] w-full" />
-      <section className="relative z-[500] -mt-5 rounded-t-3xl bg-card px-5 pt-3 pb-6 shadow-[var(--shadow-sheet)]">
-        <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-border" />
-        <h1 className="text-2xl font-extrabold tracking-tight">{isSeller ? "Send stock to a buyer" : "Request a delivery"}</h1>
+      <section className="relative z-[500] -mt-5 rounded-t-[28px] border-t border-border bg-white shadow-sm px-5 pt-3 pb-6">
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
+        <h1 className="text-2xl font-medium tracking-tight">{isSeller ? "Send stock to a buyer" : "Request a delivery"}</h1>
 
         {!isSeller && (
-          <Link to="/shop" className="mt-4 flex items-center gap-3 rounded-xl bg-primary/10 p-3">
-            <span className="grid size-10 place-items-center rounded-lg bg-primary text-primary-foreground"><ShoppingBasket className="size-5" /></span>
+          <Link to="/shop" className="mt-4 flex items-center gap-3 border-y py-3.5">
+            <span className="grid size-10 place-items-center text-primary"><ShoppingBasket className="size-5" /></span>
             <span className="flex-1">
-              {hasBasket ? (<><span className="block font-bold">{count} items · {naira(goods)}</span><span className="text-xs text-muted-foreground">From {market?.name ?? "market"} · tap to edit</span></>)
-                : (<><span className="block font-bold">Buy produce from a market</span><span className="text-xs text-muted-foreground">Pick items, we pick them up for you</span></>)}
+              {hasBasket ? (<><span className="block font-medium">{count} items · {naira(goods)}</span><span className="text-xs text-muted-foreground">From {market?.name ?? "market"} · tap to edit</span></>)
+                : (<><span className="block font-medium">Buy produce from a market</span><span className="text-xs text-muted-foreground">Pick items, we pick them up for you</span></>)}
             </span>
-            <ChevronRight className="size-5" />
+            <ChevronRight className="size-5 text-muted-foreground" />
           </Link>
         )}
 
-        <div className="relative mt-4 rounded-2xl bg-muted p-1.5">
-          <span aria-hidden className="absolute top-[30px] bottom-[30px] left-[23px] w-px bg-foreground/25" />
+        <div className="relative mt-5 border-y py-1">
+          <span aria-hidden className="absolute top-[28px] bottom-[28px] left-[17px] w-px bg-border" />
           {hasBasket ? (
-            <div className="flex h-12 items-center gap-3 px-3 text-[15px] font-semibold">
+            <div className="flex h-12 items-center gap-3 px-3 text-[15px] font-medium">
               <span className="size-2.5 shrink-0 rounded-full bg-foreground" /><span className="truncate">{pickup?.name ?? "Market"}</span>
               <span className="ml-auto shrink-0 text-xs font-medium text-muted-foreground">Market pickup</span>
             </div>
           ) : (
-            <button onClick={() => setPicking("pickup")} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold transition hover:bg-card">
+            <button onClick={() => setPicking("pickup")} className="flex h-12 w-full items-center gap-3 px-3 text-left text-[15px] font-medium transition hover:text-primary">
               <span className="size-2.5 shrink-0 rounded-full bg-foreground" />
               <span className={"truncate " + (pickupSel ? "" : "text-muted-foreground")}>{pickupSel?.name ?? (isSeller ? "Your store or farm" : "Pick up from")}</span>
               <Search className="ml-auto size-4 shrink-0 text-muted-foreground" />
             </button>
           )}
           <div className="ml-10 h-px bg-border" />
-          <button onClick={() => setPicking("dropoff")} className="flex h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-semibold transition hover:bg-card">
-            <span className="size-2.5 shrink-0 rounded-[3px] bg-success" />
+          <button onClick={() => setPicking("dropoff")} className="flex h-12 w-full items-center gap-3 px-3 text-left text-[15px] font-medium transition hover:text-primary">
+            <span className="size-2.5 shrink-0 rounded-[3px] bg-[#a84f28]" />
             <span className={"truncate " + (dropoff ? "" : "text-muted-foreground")}>{dropoff?.name ?? (isSeller ? "Deliver to buyer" : "Where to?")}</span>
             <Search className="ml-auto size-4 shrink-0 text-muted-foreground" />
           </button>
         </div>
         {ready && <p className="mt-2 px-1 text-xs font-medium text-muted-foreground">{km} km trip</p>}
 
-        <ul className={"mt-4 space-y-1.5 transition-opacity " + (ready ? "" : "opacity-60")}>
+        <ul className={"mt-5 divide-y border-y transition-opacity " + (ready ? "" : "opacity-60")}>
           {quotes.map(({ v, price, minutes }) => {
             const Icon = ICON[v.id];
             const on = vehicle === v.id;
             return (
               <li key={v.id}>
                 <button onClick={() => setVehicle(v.id)} aria-pressed={on}
-                  className={"flex w-full items-center gap-3 rounded-xl border-2 p-3 text-left transition " + (on ? "border-foreground bg-card" : "border-transparent hover:bg-muted")}>
-                  <span className="grid size-11 place-items-center rounded-xl bg-muted"><Icon className="size-5" /></span>
-                  <span className="flex-1"><span className="block font-bold">{v.name}</span><span className="block text-xs text-muted-foreground">{v.note}</span></span>
+                  className={"flex w-full items-center gap-3 py-3.5 pl-3 pr-1 text-left transition " + (on ? "text-primary shadow-[inset_2px_0_0_#566b30]" : "")}>
+                  <span className={"grid size-10 place-items-center " + (on ? "text-primary" : "text-muted-foreground")}><Icon className="size-5" /></span>
+                  <span className="flex-1"><span className="block font-medium">{v.name}</span><span className="block text-xs text-muted-foreground">{v.note}</span></span>
                   <span className="text-right">
-                    <span className="block font-extrabold tabular-nums">{ready ? naira(price) : "—"}</span>
+                    <span className="block font-medium tabular-nums">{ready ? naira(price) : "—"}</span>
                     <span className="block text-xs text-muted-foreground">{ready ? `${minutes} min` : ""}</span>
                   </span>
                 </button>
@@ -160,7 +160,7 @@ function Dispatch() {
         </ul>
 
         <button onClick={() => setStep("pay")} disabled={!ready}
-          className="mt-5 h-14 w-full rounded-2xl bg-primary text-base font-bold text-primary-foreground shadow-sm transition active:scale-[0.99] disabled:opacity-40">
+          className="mt-5 h-[52px] w-full rounded-full bg-primary text-base font-medium text-primary-foreground transition active:scale-[0.99] disabled:opacity-40">
           {ready ? `Continue · ${naira(goods + chosen.price)}` : hasBasket ? "Choose where to deliver" : "Choose pickup and drop-off"}
         </button>
       </section>

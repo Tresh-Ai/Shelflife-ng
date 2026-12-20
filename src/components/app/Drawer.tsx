@@ -29,7 +29,7 @@ export function Drawer({ children, snaps = [0.3, 0.58, 0.9], start = 1 }: { chil
 
   return (
     <section
-      className="pb-safe fixed inset-x-0 bottom-16 z-[500] mx-auto flex max-w-lg flex-col rounded-t-3xl bg-card shadow-[var(--shadow-sheet)]"
+      className="pb-safe fixed inset-x-0 bottom-16 z-[500] mx-auto flex max-w-lg flex-col rounded-t-[28px] border-t border-border bg-white shadow-sm"
       style={{ height: `calc(${h * 100}dvh - 4rem)`, transition: drag ? "none" : "height .32s cubic-bezier(.2,.8,.2,1)" }}
     >
       <div
@@ -38,7 +38,7 @@ export function Drawer({ children, snaps = [0.3, 0.58, 0.9], start = 1 }: { chil
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         className="shrink-0 cursor-grab touch-none py-3 active:cursor-grabbing"
       >
-        <div className="mx-auto h-1.5 w-11 rounded-full bg-border" />
+        <div className="mx-auto h-1 w-10 rounded-full bg-border" />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">{children}</div>
     </section>

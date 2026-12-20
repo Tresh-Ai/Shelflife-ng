@@ -39,27 +39,27 @@ function Onboarding() {
 
   return (
     <main className="px-5 pt-12 pb-10">
-      <h1 className="text-3xl font-extrabold tracking-tight">How will you use ShelfLife?</h1>
+      <h1 className="text-3xl font-medium tracking-tight">How will you use ShelfLife?</h1>
       <p className="mt-2 text-muted-foreground">Pick one to finish setting up your account.</p>
-      <div className="mt-6 grid gap-2">
+      <div className="mt-6 divide-y border-y">
         {ROLES.map((r) => (
           <button key={r.id} onClick={() => setRole(r.id)} aria-pressed={role === r.id}
-            className={"rounded-xl border-2 p-4 text-left " + (role === r.id ? "border-primary bg-primary/5" : "border-border")}>
-            <span className="block font-bold">{r.title}</span><span className="text-sm text-muted-foreground">{r.note}</span>
+            className={"py-4 pl-3 pr-1 text-left " + (role === r.id ? "text-primary shadow-[inset_2px_0_0_#566b30]" : "")}>
+            <span className="block font-medium">{r.title}</span><span className="text-sm text-muted-foreground">{r.note}</span>
           </button>
         ))}
       </div>
       {role === "seller" && (
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-2 divide-x border-y">
           {SELLER_TYPES.map((t) => (
             <button key={t.id} onClick={() => setSellerType(t.id)} aria-pressed={sellerType === t.id}
-              className={"rounded-xl border-2 p-2.5 text-left text-sm " + (sellerType === t.id ? "border-primary bg-primary/5" : "border-border")}>
-              <span className="block font-bold">{t.title}</span><span className="text-xs text-muted-foreground">{t.note}</span>
+              className={"py-3 pl-3 pr-2 text-left text-sm " + (sellerType === t.id ? "text-primary shadow-[inset_2px_0_0_#566b30]" : "")}>
+              <span className="block font-medium">{t.title}</span><span className="text-xs text-muted-foreground">{t.note}</span>
             </button>
           ))}
         </div>
       )}
-      <button onClick={save} disabled={!role || busy} className="mt-6 h-14 w-full rounded-xl bg-primary font-bold text-primary-foreground disabled:opacity-40">
+      <button onClick={save} disabled={!role || busy} className="mt-6 h-[52px] w-full rounded-full bg-primary font-medium text-primary-foreground disabled:opacity-40">
         {busy ? "Saving…" : "Continue"}
       </button>
     </main>

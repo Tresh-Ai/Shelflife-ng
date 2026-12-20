@@ -36,28 +36,28 @@ function Jobs() {
 
   return (
     <main className="px-5 pt-8">
-      <h1 className="text-3xl font-extrabold tracking-tight">Drive</h1>
+      <h1 className="text-3xl font-medium tracking-tight">Drive</h1>
       <p className="mt-1 text-muted-foreground">Open requests. Accept one and you're on.</p>
       {isLoading ? <p className="mt-6 text-muted-foreground">Loading…</p> : !data?.length ? (
-        <div className="mt-8 rounded-2xl bg-muted p-6">
-          <p className="font-bold">No open requests right now</p>
+        <div className="mt-10">
+          <p className="font-medium">No open requests right now</p>
           <p className="mt-1 text-sm text-muted-foreground">New requests appear here instantly.</p>
         </div>
       ) : (
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-6 divide-y border-y">
           {data.map((t) => (
-            <li key={t.id} className="rounded-2xl border p-4">
+            <li key={t.id} className="py-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-bold">{t.pickup_name}</p>
+                  <p className="font-medium">{t.pickup_name}</p>
                   <p className="text-sm text-muted-foreground">to {t.dropoff_name}</p>
                 </div>
-                <span className="text-xl font-extrabold tabular-nums">{naira(t.price_ngn)}</span>
+                <span className="text-xl font-medium tabular-nums">{naira(t.price_ngn)}</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t.produce} · {VEHICLES.find((v) => v.id === t.vehicle)?.name} · {t.distance_km} km
               </p>
-              <button onClick={() => accept(t.id)} className="mt-4 h-12 w-full rounded-xl bg-primary font-bold text-primary-foreground">Accept job</button>
+              <button onClick={() => accept(t.id)} className="mt-4 h-12 w-full rounded-full bg-primary font-medium text-primary-foreground">Accept job</button>
             </li>
           ))}
         </ul>
